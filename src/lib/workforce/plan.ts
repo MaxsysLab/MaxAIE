@@ -35,7 +35,11 @@ const PRESET_HINTS: Array<{ preset: string; words: string[] }> = [
   },
 ];
 
-export function planFromBusiness(intake: BusinessIntake): Required<WorkforceBrief> {
+/** A preset the owner has selected is kept; without one, it is chosen from their words. */
+export function planFromBusiness(
+  intake: BusinessIntake,
+  selected?: string,
+): Required<WorkforceBrief> {
   const name = intake.name.trim();
   const offer = intake.offer.trim();
   const customers = intake.customers.trim();
@@ -43,7 +47,8 @@ export function planFromBusiness(intake: BusinessIntake): Required<WorkforceBrie
   const tools = splitList(intake.tools);
   const constraints = intake.constraints.trim();
   const tone = intake.tone.trim() || "Plain, polite, and specific.";
-  const presetId = choosePreset(`${offer} ${services.join(" ")} ${intake.constraints}`);
+  const presetId =
+    selected ?? choosePreset(`${offer} ${services.join(" ")} ${intake.constraints}`);
   const preset = getPreset(presetId);
 
   const missionParts = [

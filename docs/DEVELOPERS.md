@@ -49,7 +49,10 @@ kept to one line. The presets are `local-business`, `consulting`, `support`,
 `software`, `operations` and `research`.
 
 `planFromBusiness` turns plain business details into a brief without calling a model.
-It chooses a preset from words in the offer, services and limits.
+It chooses a preset from words in the offer, services and limits. The web form uses
+it with the selected preset to fill Mission, Audience and Domains
+(`src/lib/workforce/form.ts`), and keeps what the owner typed or picked in
+`src/lib/workforce/form-state.ts`.
 
 ## Command line
 
@@ -129,7 +132,8 @@ password. The browser cannot set the address or supply the key.
 - accept only `Content-Type: application/json`
 - stop reading a body at 20,000 bytes
 - cut a task to 2,000 characters; a draft sends the task with `AGENTS.md`,
-  `BUSINESS.md`, `TEAM.md` and `HOW-TO-OPERATE.md`, cut to 12,000 characters
+  `BUSINESS.md`, `knowledge/business.md`, `TEAM.md` and `HOW-TO-OPERATE.md`, cut to
+  12,000 characters
 - wait up to 60 seconds for the model
 - cap the reply at 8,000 tokens, and report a reply cut off at the cap as an error
 - allow 30 model calls in 10 minutes, counted in memory for the whole server
@@ -146,6 +150,8 @@ called.
 | --- | --- |
 | `src/lib/workforce/generate.test.ts` | Every preset generates, and names only roles that exist |
 | `src/lib/workforce/plan.test.ts` | Planning a brief from business details |
+| `src/lib/workforce/form.test.ts` | What the web form generates, typed or edited |
+| `src/lib/workforce/form-state.test.ts` | Late or failed drafts, and switching preset |
 | `src/lib/llm/work.test.ts` | The offline plan and worksheet |
 | `src/lib/llm/client.test.ts` | The request sent to a model, against a stand-in |
 | `src/lib/llm/config.test.ts` | Which key goes to which address |

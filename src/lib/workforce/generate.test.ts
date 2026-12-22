@@ -64,6 +64,19 @@ describe("generateWorkforce", () => {
     assert.match(business?.content ?? "", /household appliances/);
   });
 
+  it("sends the assistant to the approved prices and hours before drafting", () => {
+    const shop = parseBriefYaml(readFileSync("examples/neighborhood-shop.yaml", "utf8"));
+    const bare = { name: "Bare Desk", mission: "Draft replies.", preset: "support" as const };
+    for (const brief of [shop, bare]) {
+      const files = new Map(
+        generateWorkforce(brief).files.map((file) => [file.path, file.content]),
+      );
+      assert.match(files.get("AGENTS.md") ?? "", /Read `knowledge\/business\.md` before you draft/);
+      assert.match(files.get("knowledge/business.md") ?? "", /^## Prices you approve$/m);
+      assert.match(files.get("knowledge/business.md") ?? "", /^## Hours and service area$/m);
+    }
+  });
+
   it("parses a YAML brief", () => {
     const brief = parseBriefYaml(`
 name: Northwind Desk

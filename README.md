@@ -25,13 +25,25 @@ npm run dev
 ```
 
 The app listens on your own computer only. Open <http://localhost:3000>. The form comes filled in with a sample shop: click
-**Generate workforce** and look through the files. The user guide is at `/guide`.
+**Generate workforce** and look through the files. To try your own business, change
+the fields, choose the preset that fits and generate again. The user guide is at
+`/guide`.
 
 The same from the command line:
 
 ```bash
 npm run cli -- generate --brief examples/neighborhood-shop.yaml --out ./neighborhood-shop
 ```
+
+Then open the folder in an assistant that reads markdown files and give it a first job:
+
+```text
+Read AGENTS.md. A customer asks whether we can repair a dishwasher this week.
+Draft a reply for me to approve.
+```
+
+If the reply should mention prices or hours, write them in `knowledge/business.md`
+first.
 
 ## What you get
 
@@ -42,7 +54,7 @@ npm run cli -- generate --brief examples/neighborhood-shop.yaml --out ./neighbor
 | `HOW-TO-OPERATE.md`, `FIRST-WEEK.md` | How you run it day to day |
 | `agents/` | One file for each role |
 | `workflows/` | Step by step, with a human review |
-| `knowledge/` | Where you put approved prices, hours and rules |
+| `knowledge/` | Your notes. Approved prices and hours go in `knowledge/business.md` |
 | `work/`, `queue/`, `logs/` | Empty folders for the work itself |
 | `BUSINESS.md` | Your business, when you described it |
 | `workforce.yaml` | The brief, so you can generate the folder again |
@@ -65,8 +77,10 @@ one task for you to review. Without them it plans the brief from what you typed 
 gives you a worksheet for the task.
 
 It works with a server that offers a chat completions API, or with the Anthropic
-Messages API. Copy `.env.example` to `.env`, fill it in, and restart. The
-[developer guide](docs/DEVELOPERS.md) lists every setting.
+Messages API. Copy `.env.example` to `.env`, fill it in, and restart the web app. The
+command line does not read `.env`, so export the same variables in your shell before
+`npm run cli -- tailor` or `draft`. The [developer guide](docs/DEVELOPERS.md) lists
+every setting.
 
 - **What is sent.** Drafting the brief sends what you typed about the business.
   Drafting a task sends the task and a few of the generated files. Leave customer
@@ -85,8 +99,11 @@ Known limits:
 - "Draft the brief" picks a preset by matching words in your description. Check the
   one it picked.
 - The worksheet you get without a model is a form to fill in, not a written reply.
-- Generating again from the command line keeps the files already in `knowledge/` and
-  rewrites the rest. Unzipping a new download over an old folder replaces everything.
+- Generating again from the command line keeps the files already in `knowledge/`,
+  rewrites the others and deletes nothing. If you remove a service or change the
+  preset, the old role files stay, so delete them or generate into a new folder.
+- Unzipping a new download over an old folder replaces the files with the same names,
+  your notes included.
 - The limit on model calls (30 in 10 minutes) is kept in memory and is shared by
   everyone who reaches the server.
 - Model drafting is tested against stand-in replies. It has not been tried against a

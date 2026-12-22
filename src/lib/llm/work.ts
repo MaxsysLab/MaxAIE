@@ -88,7 +88,13 @@ export async function draftTask(
   const workforce = generateWorkforce(brief);
   const context = workforce.files
     .filter((file) =>
-      ["AGENTS.md", "BUSINESS.md", "TEAM.md", "HOW-TO-OPERATE.md"].includes(file.path),
+      [
+        "AGENTS.md",
+        "BUSINESS.md",
+        "knowledge/business.md",
+        "TEAM.md",
+        "HOW-TO-OPERATE.md",
+      ].includes(file.path),
     )
     .map((file) => `# ${file.path}\n${file.content}`)
     .join("\n\n")

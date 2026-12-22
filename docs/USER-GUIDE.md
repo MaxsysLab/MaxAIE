@@ -27,9 +27,12 @@ You do not need a paid model key, a developer on staff, or any customer records.
    - **Tools already in use**, such as an inbox, a calendar or a spreadsheet
    - **Limits**, such as "Do not quote a price unless it is on the approved list"
    - **Tone**, such as "Plain, polite, and specific"
-4. Click **Draft the brief**. Without a model, MaxAIE fills in the mission, the
-   audience and the domains from what you typed.
-5. Read the mission and the preset. Change anything that is wrong.
+4. **Mission**, **Audience** and **Domains** fill in from what you typed. **Draft the
+   brief** also picks a preset from your words, and rewrites them if a model is set
+   up.
+5. Read the mission and the preset. Change anything that is wrong. What you type in
+   those fields is kept, also when a model drafts the brief. To take the model's
+   wording for a field, empty it and draft again.
 6. Click **Generate workforce**.
 7. Open a few files. Start with `AGENTS.md`, `BUSINESS.md` and `FIRST-WEEK.md`.
 8. Click **Download zip** and save the folder.
@@ -41,9 +44,10 @@ If a required field is empty, MaxAIE tells you which one.
 
 ## Fill in the folder
 
-Open `knowledge/` and add the facts a draft may use: the services you offer, the prices
-you have approved, your hours and service area, and what the business will not
-promise. Do not put passwords, card numbers or private customer files in the folder.
+Open `knowledge/business.md` and add the facts a draft may use: the prices you have
+approved, your hours and service area, and what the business will not promise. The
+assistant is told to read it before it drafts. Do not put passwords, card numbers or
+private customer files in the folder.
 
 If you generate again, do not unzip the new download over your old folder: it would
 replace your notes. Unzip it somewhere else and copy across what you need.
