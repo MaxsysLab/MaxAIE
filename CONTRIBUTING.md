@@ -41,8 +41,9 @@ The [developer guide](docs/DEVELOPERS.md) has the layout.
 ## Adding a preset
 
 1. Add it to `src/lib/workforce/presets.ts`.
-2. Run `npm test`.
-3. Generate a sample and read `AGENTS.md`, `FIRST-WEEK.md` and one workflow:
+2. Add its row and its role lines to the README. `npm test` names anything missing.
+3. Run `npm test`.
+4. Generate a sample and read `AGENTS.md`, `FIRST-WEEK.md` and one workflow:
 
 ```bash
 npm run cli -- generate --preset your-preset --name "Example Team" --mission "Do useful work with human review." --out ./example-team

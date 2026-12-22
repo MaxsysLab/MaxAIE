@@ -14,6 +14,7 @@ The first lab version, 0.1.0. No release has been tagged yet.
   internal operations and research desk.
 - Optional drafting of the brief and of one task with a model you set up, and a
   worksheet when there is none.
+- The README names every role and workflow, and a test keeps it that way.
 
 ### Fixed
 
