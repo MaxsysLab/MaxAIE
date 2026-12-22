@@ -23,3 +23,5 @@ The first lab version, 0.1.0. No release has been tagged yet.
 - `AGENTS.md` tells the assistant to read `knowledge/business.md` before drafting.
   That file is in every folder, with places for your approved prices, hours and
   service area.
+- The README shows a first job to give the folder, and says that the command line does
+  not read `.env` and that generating again deletes no old files.
