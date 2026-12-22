@@ -44,9 +44,10 @@ If a required field is empty, MaxAIE tells you which one.
 
 ## Fill in the folder
 
-Open `knowledge/` and add the facts a draft may use: the services you offer, the prices
-you have approved, your hours and service area, and what the business will not
-promise. Do not put passwords, card numbers or private customer files in the folder.
+Open `knowledge/business.md` and add the facts a draft may use: the prices you have
+approved, your hours and service area, and what the business will not promise. The
+assistant is told to read it before it drafts. Do not put passwords, card numbers or
+private customer files in the folder.
 
 If you generate again, do not unzip the new download over your old folder: it would
 replace your notes. Unzip it somewhere else and copy across what you need.

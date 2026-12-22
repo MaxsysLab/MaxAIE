@@ -30,6 +30,7 @@ export function generateWorkforce(
     { path: "workforce.yaml", content: briefToYaml(brief) },
     { path: "FIRST-WEEK.md", content: renderFirstWeek(brief, preset) },
     { path: "knowledge/README.md", content: renderKnowledge(brief, preset) },
+    { path: "knowledge/business.md", content: renderBusinessKnowledge(brief) },
     { path: "work/.gitkeep", content: "" },
     { path: "queue/.gitkeep", content: "" },
     { path: "logs/.gitkeep", content: "" },
@@ -37,7 +38,6 @@ export function generateWorkforce(
 
   if (hasBusiness(brief)) {
     files.push({ path: "BUSINESS.md", content: renderBusiness(brief) });
-    files.push({ path: "knowledge/business.md", content: renderBusinessKnowledge(brief) });
   }
 
   for (const agent of preset.agents) {
@@ -169,7 +169,8 @@ ${
 ## Load order
 
 - Start with this file.
-${hasBusiness(brief) ? "- Read \`BUSINESS.md\` before you draft anything for this business.\n" : ""}- Read \`TEAM.md\` when you need the roster.
+${hasBusiness(brief) ? "- Read \`BUSINESS.md\` before you draft anything for this business.\n" : ""}- Read \`knowledge/business.md\` before you draft anything. State only the prices and hours written there; if one is missing, ask the owner.
+- Read \`TEAM.md\` when you need the roster.
 - Read \`ARCHITECTURE.md\` when you need the system design.
 - Load only the agent files required for the current task.
 
@@ -409,6 +410,14 @@ ${business.offer || "Add what the business sells or does."}
 ## Services
 
 ${listOrNone(business.services)}
+
+## Prices you approve
+
+None listed yet. Add one per line. A draft states only the prices written here.
+
+## Hours and service area
+
+Not filled in yet. Add your opening hours and where you work.
 
 ## Tools
 

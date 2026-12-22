@@ -131,7 +131,8 @@ password. The browser cannot set the address or supply the key.
 - accept only `Content-Type: application/json`
 - stop reading a body at 20,000 bytes
 - cut a task to 2,000 characters; a draft sends the task with `AGENTS.md`,
-  `BUSINESS.md`, `TEAM.md` and `HOW-TO-OPERATE.md`, cut to 12,000 characters
+  `BUSINESS.md`, `knowledge/business.md`, `TEAM.md` and `HOW-TO-OPERATE.md`, cut to
+  12,000 characters
 - wait up to 60 seconds for the model
 - cap the reply at 8,000 tokens, and report a reply cut off at the cap as an error
 - allow 30 model calls in 10 minutes, counted in memory for the whole server
