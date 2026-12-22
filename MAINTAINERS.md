@@ -11,8 +11,8 @@ contributing and say so in an issue.
 
 | Name | Organization | GitHub | Areas | Since |
 |---|---|---|---|---|
-| Maryanne Rozier Chiriboga | Maxsys International Incorporated (publisher) | through the [MaxsysLab](https://github.com/MaxsysLab) organization | Program lead; manages and moderates the project (interim) | 2026-11 |
-| Joseph Paul | CSEAM Technology Corporation (builder) | [@logicdart](https://github.com/logicdart) | Code, reviews, releases, security reports (interim) | 2026-11 |
+| Maryanne Rozier Chiriboga | Maxsys International Incorporated (publisher) | through the [MaxsysLab](https://github.com/MaxsysLab) organization | Program lead; manages and moderates the project (interim) | 2026-12 |
+| Joseph Paul | CSEAM Technology Corporation (builder) | [@logicdart](https://github.com/logicdart) | Code, reviews, releases, security reports (interim) | 2026-12 |
 
 ## Reviewers
 
