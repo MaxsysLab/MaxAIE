@@ -14,3 +14,9 @@ The first lab version, 0.1.0. No release has been tagged yet.
   internal operations and research desk.
 - Optional drafting of the brief and of one task with a model you set up, and a
   worksheet when there is none.
+
+### Fixed
+
+- In the web app, "Generate workforce" now matches the business you typed, without
+  "Draft the brief" first. Mission, audience and domains follow the business fields
+  until you edit them, and the sample form gives the same folder as the example brief.

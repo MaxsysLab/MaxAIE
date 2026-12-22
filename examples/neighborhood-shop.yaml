@@ -12,7 +12,7 @@ values:
   - "Keep a human in the loop for external, regulated, or irreversible actions."
   - "Prefer the smallest capable team for each task."
   - "Write deliverables a non-specialist operator can review."
-  - "Respect this operating limit: Do not quote a price or promise a visit time unless it is already on the approved list."
+  - "Do not invent prices, availability, policies, or customer facts."
 business:
   offer: "repairs household appliances and small equipment"
   customers: "local households and small offices"

@@ -49,7 +49,9 @@ kept to one line. The presets are `local-business`, `consulting`, `support`,
 `software`, `operations` and `research`.
 
 `planFromBusiness` turns plain business details into a brief without calling a model.
-It chooses a preset from words in the offer, services and limits.
+It chooses a preset from words in the offer, services and limits. The web form uses
+it with the selected preset to fill Mission, Audience and Domains
+(`src/lib/workforce/form.ts`).
 
 ## Command line
 
@@ -146,6 +148,7 @@ called.
 | --- | --- |
 | `src/lib/workforce/generate.test.ts` | Every preset generates, and names only roles that exist |
 | `src/lib/workforce/plan.test.ts` | Planning a brief from business details |
+| `src/lib/workforce/form.test.ts` | What the web form generates, typed or edited |
 | `src/lib/llm/work.test.ts` | The offline plan and worksheet |
 | `src/lib/llm/client.test.ts` | The request sent to a model, against a stand-in |
 | `src/lib/llm/config.test.ts` | Which key goes to which address |

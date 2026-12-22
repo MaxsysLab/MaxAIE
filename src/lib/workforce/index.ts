@@ -1,4 +1,6 @@
 export { parseBriefYaml, briefToYaml } from "./brief";
+export { briefFromForm, formDirection, SAMPLE_BUSINESS } from "./form";
+export type { Direction } from "./form";
 export { generateWorkforce, countAgents } from "./generate";
 export { planFromBusiness, splitList } from "./plan";
 export type { BusinessIntake } from "./plan";

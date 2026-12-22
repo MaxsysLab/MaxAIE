@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
-    "test": "tsx --test src/lib/workforce/generate.test.ts src/lib/workforce/plan.test.ts src/lib/llm/work.test.ts src/lib/llm/client.test.ts src/lib/llm/config.test.ts src/lib/http/guard.test.ts",
+    "test": "tsx --test src/lib/workforce/generate.test.ts src/lib/workforce/plan.test.ts src/lib/workforce/form.test.ts src/lib/llm/work.test.ts src/lib/llm/client.test.ts src/lib/llm/config.test.ts src/lib/http/guard.test.ts",
     "cli": "tsx src/cli.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },

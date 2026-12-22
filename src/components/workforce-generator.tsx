@@ -25,12 +25,15 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  briefFromForm,
+  formDirection,
   generateWorkforce,
   listPresets,
   planFromBusiness,
+  SAMPLE_BUSINESS,
   titleCase,
 } from "@/lib/workforce";
-import type { GeneratedWorkforce } from "@/lib/workforce";
+import type { Direction, GeneratedWorkforce } from "@/lib/workforce";
 
 const PRESETS = listPresets();
 
@@ -54,18 +57,18 @@ type ModelStatus = {
 export function WorkforceGenerator() {
   const [presetId, setPresetId] = useState("local-business");
   const preset = PRESETS.find((item) => item.id === presetId) ?? PRESETS[0];
-  const [name, setName] = useState("Neighborhood Shop");
-  const [offer, setOffer] = useState("repairs household appliances and small equipment");
-  const [customers, setCustomers] = useState("local households and small offices");
-  const [services, setServices] = useState("appliance repair, maintenance visits, parts quotes");
-  const [tools, setTools] = useState("shared inbox, calendar, spreadsheet");
-  const [constraints, setConstraints] = useState(
-    "Do not quote a price or promise a visit time unless it is already on the approved list.",
-  );
-  const [tone, setTone] = useState("Plain, polite, and specific.");
-  const [mission, setMission] = useState(preset?.defaultMission ?? "");
-  const [audience, setAudience] = useState(preset?.defaultAudience ?? "");
-  const [domains, setDomains] = useState((preset?.defaultDomains ?? []).join(", "));
+  const [name, setName] = useState(SAMPLE_BUSINESS.name);
+  const [offer, setOffer] = useState(SAMPLE_BUSINESS.offer);
+  const [customers, setCustomers] = useState(SAMPLE_BUSINESS.customers);
+  const [services, setServices] = useState(SAMPLE_BUSINESS.services);
+  const [tools, setTools] = useState(SAMPLE_BUSINESS.tools);
+  const [constraints, setConstraints] = useState(SAMPLE_BUSINESS.constraints);
+  const [tone, setTone] = useState(SAMPLE_BUSINESS.tone);
+  // What the owner has typed into Mission, Audience or Domains. It is never replaced
+  // by typing elsewhere.
+  const [edits, setEdits] = useState<Partial<Direction>>({});
+  // A model's rewrite from "Draft the brief", dropped when the business changes.
+  const [drafted, setDrafted] = useState<Direction | null>(null);
   const [result, setResult] = useState<GeneratedWorkforce | null>(null);
   const [selectedPath, setSelectedPath] = useState("AGENTS.md");
   const [error, setError] = useState<string | null>(null);
@@ -93,44 +96,27 @@ export function WorkforceGenerator() {
     [result, selectedPath],
   );
 
+  const intake = { name, offer, customers, services, tools, constraints, tone };
+  const { mission, audience, domains } = formDirection(intake, presetId, edits, drafted);
+
+  function editBusiness(set: (value: string) => void, value: string) {
+    set(value);
+    setDrafted(null);
+  }
+
+  function editDirection(field: keyof Direction, value: string) {
+    setEdits((current) => ({ ...current, [field]: value }));
+  }
+
   function applyPreset(nextId: string) {
     const next = PRESETS.find((item) => item.id === nextId);
     setPresetId(nextId);
     if (!next) return;
-    setMission(next.defaultMission);
-    setAudience(next.defaultAudience);
-    setDomains(next.defaultDomains.join(", "));
+    setDrafted(null);
     if (!name.trim() || DEFAULT_NAMES.has(name)) {
       setName(PRESET_DEFAULT_NAMES[nextId] ?? name);
     }
     setError(null);
-  }
-
-  function briefFromForm() {
-    return {
-      name,
-      mission,
-      audience,
-      preset: presetId,
-      domains: domains
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean),
-      business: {
-        offer,
-        customers,
-        services: services
-          .split(",")
-          .map((item) => item.trim())
-          .filter(Boolean),
-        tools: tools
-          .split(",")
-          .map((item) => item.trim())
-          .filter(Boolean),
-        constraints,
-        tone,
-      },
-    };
   }
 
   async function tailor() {
@@ -153,6 +139,7 @@ export function WorkforceGenerator() {
       const payload = (await response.json()) as {
         error?: string;
         brief?: GeneratedWorkforce["brief"];
+        mode?: "model" | "offline";
         notice?: string;
       };
       if (!response.ok || !payload.brief) {
@@ -160,9 +147,18 @@ export function WorkforceGenerator() {
       }
       setPresetId(payload.brief.preset);
       setName(payload.brief.name);
-      setMission(payload.brief.mission);
-      setAudience(payload.brief.audience);
-      setDomains(payload.brief.domains.join(", "));
+      // A model's draft was asked for, so it replaces what is in the fields. Without
+      // a model there is nothing new to show and the owner's edits stay.
+      if (payload.mode === "model") setEdits({});
+      setDrafted(
+        payload.mode === "model"
+          ? {
+              mission: payload.brief.mission,
+              audience: payload.brief.audience,
+              domains: payload.brief.domains.join(", "),
+            }
+          : null,
+      );
       setBriefNotice(payload.notice ?? null);
     } catch (caught) {
       try {
@@ -176,9 +172,7 @@ export function WorkforceGenerator() {
           tone,
         });
         setPresetId(planned.preset);
-        setMission(planned.mission);
-        setAudience(planned.audience);
-        setDomains(planned.domains.join(", "));
+        setDrafted(null);
         setError(caught instanceof Error ? caught.message : "Could not draft the brief.");
       } catch (planError) {
         setError(planError instanceof Error ? planError.message : "Could not draft the brief.");
@@ -192,7 +186,9 @@ export function WorkforceGenerator() {
     setBusy(true);
     setError(null);
     try {
-      const generated = generateWorkforce(briefFromForm());
+      const generated = generateWorkforce(
+        briefFromForm(intake, presetId, { mission, audience, domains }),
+      );
       setResult(generated);
       setSelectedPath("AGENTS.md");
       setDraft(null);
@@ -287,7 +283,7 @@ export function WorkforceGenerator() {
               <Input
                 id="name"
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                onChange={(event) => editBusiness(setName, event.target.value)}
                 aria-invalid={error === "Give the business a name."}
               />
             </Field>
@@ -295,7 +291,7 @@ export function WorkforceGenerator() {
               <Textarea
                 id="offer"
                 value={offer}
-                onChange={(event) => setOffer(event.target.value)}
+                onChange={(event) => editBusiness(setOffer, event.target.value)}
                 rows={3}
               />
             </Field>
@@ -303,7 +299,7 @@ export function WorkforceGenerator() {
               <Textarea
                 id="customers"
                 value={customers}
-                onChange={(event) => setCustomers(event.target.value)}
+                onChange={(event) => editBusiness(setCustomers, event.target.value)}
                 rows={2}
               />
             </Field>
@@ -311,7 +307,7 @@ export function WorkforceGenerator() {
               <Input
                 id="services"
                 value={services}
-                onChange={(event) => setServices(event.target.value)}
+                onChange={(event) => editBusiness(setServices, event.target.value)}
                 placeholder="repairs, quotes, maintenance"
               />
             </Field>
@@ -365,7 +361,7 @@ export function WorkforceGenerator() {
               <Textarea
                 id="mission"
                 value={mission}
-                onChange={(event) => setMission(event.target.value)}
+                onChange={(event) => editDirection("mission", event.target.value)}
                 rows={3}
               />
             </Field>
@@ -373,7 +369,7 @@ export function WorkforceGenerator() {
               <Textarea
                 id="audience"
                 value={audience}
-                onChange={(event) => setAudience(event.target.value)}
+                onChange={(event) => editDirection("audience", event.target.value)}
                 rows={2}
               />
             </Field>
@@ -381,7 +377,7 @@ export function WorkforceGenerator() {
               <Input
                 id="domains"
                 value={domains}
-                onChange={(event) => setDomains(event.target.value)}
+                onChange={(event) => editDirection("domains", event.target.value)}
               />
             </Field>
 
@@ -431,8 +427,8 @@ export function WorkforceGenerator() {
                 <div className="flex min-h-64 flex-col items-start justify-center gap-2 text-sm text-muted-foreground">
                   <p>No workforce yet.</p>
                   <p>
-                    Describe the business, draft the brief, and generate. You can
-                    inspect each file before downloading the zip.
+                    Describe the business and generate. You can inspect each file
+                    before downloading the zip.
                   </p>
                 </div>
               ) : (

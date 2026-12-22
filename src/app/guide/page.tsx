@@ -4,7 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 
 const STEPS = [
   "Open MaxAIE and describe the business in plain words.",
-  "Click Draft the brief, then read the mission and fix anything that is wrong.",
+  "Read Mission, Audience, and Domains, which fill in as you type, and fix anything that is wrong.",
   "Click Generate workforce and open AGENTS.md, BUSINESS.md, and FIRST-WEEK.md.",
   "Download the zip and save the folder.",
   "Draft one real task. If no model is set up, you get a review worksheet.",
@@ -60,8 +60,8 @@ export default function GuidePage() {
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-xl">Without a model key</h2>
         <p className="text-sm text-muted-foreground">
-          Draft the brief still fills the mission from what you typed. Generate
-          workforce still writes the folder. Draft a task returns a worksheet
+          Mission, audience, and domains still fill in from what you typed.
+          Generate workforce still writes the folder. Draft a task returns a worksheet
           so you can fill in the facts you can confirm. Add a key and a model name later only
           if you want the server to draft for you. The key stays on the server and
           is never written into the downloaded folder.
