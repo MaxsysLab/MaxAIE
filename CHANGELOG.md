@@ -20,6 +20,10 @@ The first lab version, 0.1.0. No release has been tagged yet.
 - In the web app, "Generate workforce" now matches the business you typed, without
   "Draft the brief" first. Mission, audience and domains follow the business fields
   until you edit them, and the sample form gives the same folder as the example brief.
+- "Draft the brief" keeps what you typed, ignores a reply that arrives after you have
+  changed the form, and changes nothing but the message when it fails.
+- Picking another preset on the sample form no longer puts the sample shop in that
+  preset's folder.
 - `AGENTS.md` tells the assistant to read `knowledge/business.md` before drafting.
   That file is in every folder, with places for your approved prices, hours and
   service area.

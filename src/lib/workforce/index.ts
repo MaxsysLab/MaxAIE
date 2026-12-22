@@ -1,6 +1,8 @@
 export { parseBriefYaml, briefToYaml } from "./brief";
 export { briefFromForm, formDirection, SAMPLE_BUSINESS } from "./form";
 export type { Direction } from "./form";
+export { directionOf, formForPreset, formReducer, INITIAL_FORM } from "./form-state";
+export type { FormAction, FormState } from "./form-state";
 export { generateWorkforce, countAgents } from "./generate";
 export { planFromBusiness, splitList } from "./plan";
 export type { BusinessIntake } from "./plan";
