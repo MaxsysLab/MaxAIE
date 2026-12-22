@@ -1,0 +1,43 @@
+{
+  "name": "maxaie",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Generate a portable AI agent workforce from a short brief.",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "lint": "eslint",
+    "test": "tsx --test src/lib/workforce/generate.test.ts src/lib/workforce/plan.test.ts src/lib/llm/work.test.ts src/lib/llm/client.test.ts src/lib/llm/config.test.ts src/lib/http/guard.test.ts",
+    "cli": "tsx src/cli.ts",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.95.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.5.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

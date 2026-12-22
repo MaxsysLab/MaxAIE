@@ -1,0 +1,13 @@
+name: Harbor Advisory
+slug: harbor-advisory
+mission: Help local service firms adopt practical AI workflows with human review.
+audience: Practice leads and client operators
+preset: consulting
+domains:
+  - professional-services
+  - nonprofit
+values:
+  - Tell the truth about what the system can and cannot do.
+  - Keep a human in the loop for external, regulated, or irreversible actions.
+  - Prefer the smallest capable team for each task.
+  - Write deliverables a non-specialist operator can review.

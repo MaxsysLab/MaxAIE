@@ -1,0 +1,20 @@
+version = 1
+SPDX-PackageName = "MaxAIE"
+SPDX-PackageSupplier = "Maxsys International Incorporated <https://maxsys.org>"
+SPDX-PackageDownloadLocation = "https://github.com/MaxsysLab/MaxAIE"
+
+# Licence and copyright for every file in the repository. New source files may carry
+# an in-file SPDX-License-Identifier header as well; this entry covers those that
+# do not. The licence texts are in LICENSE and LICENSES/.
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Maxsys International Incorporated and MaxAIE contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The interface components are from shadcn/ui (https://github.com/shadcn-ui/ui).
+[[annotations]]
+path = ["src/components/ui/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2023 shadcn"
+SPDX-License-Identifier = "MIT"

@@ -1,0 +1,15 @@
+MaxAIE
+Copyright 2026 Maxsys International Incorporated (maxsys.org)
+
+MaxAIE is published as an open-source project by Maxsys International
+Incorporated, a nonprofit, through MaxsysLab (https://github.com/MaxsysLab).
+It is built and contributed by CSEAM Technology Corporation, with contributions
+from students, interns, and volunteers.
+
+Licensed under the Apache License, Version 2.0 (the "LICENSE" file in this repository).
+
+Third-party material
+
+The interface components under src/components/ui/ are from shadcn/ui
+(https://github.com/shadcn-ui/ui), Copyright (c) 2023 shadcn, under the MIT
+License (LICENSES/MIT.txt).

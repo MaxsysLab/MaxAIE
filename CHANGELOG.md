@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to MaxAIE are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+The first lab version, 0.1.0. No release has been tagged yet.
+
+- A web app and a command line that write a folder of roles, workflows and operating
+  notes from a short brief.
+- Six presets: local business, advisory practice, support desk, software delivery,
+  internal operations and research desk.
+- Optional drafting of the brief and of one task with a model you set up, and a
+  worksheet when there is none.
