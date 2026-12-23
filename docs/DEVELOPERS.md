@@ -36,6 +36,7 @@ npm run cli -- help
 | `src/lib/llm/` | Optional server-side model calls |
 | `src/lib/http/guard.ts` | Cross-site refusal and request size limit |
 | `src/cli.ts` | Command-line interface |
+| `skills/` | Skill files. `npm run skills` copies them into `src/lib/workforce/skill-files.ts` |
 | `examples/` | Sample briefs |
 
 The folder is generated in the browser and in the command line. Model calls run only on
@@ -149,6 +150,8 @@ called.
 | File | Checks |
 | --- | --- |
 | `src/lib/workforce/generate.test.ts` | Every preset generates, and names only roles that exist |
+| `src/lib/workforce/readme.test.ts` | The README names every role, workflow and skill |
+| `src/lib/workforce/skills.test.ts` | Skill files, the generated module and the role pages agree |
 | `src/lib/workforce/plan.test.ts` | Planning a brief from business details |
 | `src/lib/workforce/form.test.ts` | What the web form generates, typed or edited |
 | `src/lib/workforce/form-state.test.ts` | Late or failed drafts, and switching preset |

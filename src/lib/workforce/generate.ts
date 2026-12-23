@@ -1,5 +1,6 @@
 import { briefToYaml } from "./brief";
 import { getPreset } from "./presets";
+import { SKILL_FILES } from "./skill-files";
 import { titleCase, uniqueSlugs } from "./slug";
 import { normalizeBrief } from "./validate";
 import type {
@@ -72,6 +73,10 @@ export function generateWorkforce(
     }
   }
 
+  for (const id of skillsFor(preset)) {
+    files.push({ path: `skills/${id}/SKILL.md`, content: SKILL_FILES[id] });
+  }
+
   for (const workflow of preset.workflows) {
     files.push({
       path: `workflows/${workflow.id}.md`,
@@ -80,6 +85,11 @@ export function generateWorkforce(
   }
 
   return { brief, preset, files };
+}
+
+function skillsFor(preset: WorkforcePreset) {
+  const roles = preset.agents.flatMap((agent) => [agent, ...(agent.subAgents ?? [])]);
+  return [...new Set(roles.flatMap((role) => role.skills ?? []))].sort();
 }
 
 export function countAgents(preset: WorkforcePreset, domainCount: number): number {
@@ -125,6 +135,7 @@ ${brief.slug}/
   workforce.yaml
   agents/
   workflows/
+  skills/        how to do common tasks
   knowledge/
   work/          ${preset.workUnit} workspaces
   queue/
@@ -173,6 +184,7 @@ ${hasBusiness(brief) ? "- Read \`BUSINESS.md\` before you draft anything for thi
 - Read \`TEAM.md\` when you need the roster.
 - Read \`ARCHITECTURE.md\` when you need the system design.
 - Load only the agent files required for the current task.
+- When a role names a file in \`skills/\`, read it before you do that task.
 
 ## Folder rules
 
@@ -516,6 +528,14 @@ function renderAgent(
     ...agent.interactsWith.filter((id) => roster.has(id)).map((id) => `- ${id}`),
     "",
   );
+
+  if ((agent.skills ?? []).length > 0) {
+    lines.push("## Skills", "", "Read the file before you do the task it covers.", "");
+    for (const id of agent.skills ?? []) {
+      lines.push(`- \`skills/${id}/SKILL.md\``);
+    }
+    lines.push("");
+  }
 
   if ((agent.subAgents ?? []).length > 0) {
     lines.push("## Sub-agents", "");

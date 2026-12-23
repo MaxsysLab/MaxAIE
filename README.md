@@ -54,6 +54,7 @@ first.
 | `HOW-TO-OPERATE.md`, `FIRST-WEEK.md` | How you run it day to day |
 | `agents/` | One file for each role |
 | `workflows/` | Step by step, with a human review |
+| `skills/` | How to do common tasks, read by the roles that need them |
 | `knowledge/` | Your notes. Approved prices and hours go in `knowledge/business.md` |
 | `work/`, `queue/`, `logs/` | Empty folders for the work itself |
 | `BUSINESS.md` | Your business, when you described it |
@@ -77,10 +78,27 @@ Checker and a Claim Checker) and a Domain Expert, which gets one specialist for 
 the services or domains you list. That is 39 roles and 9 workflows in all.
 
 A role is a page of instructions: what it is responsible for, what it hands over and the
-standards it holds to. MaxAIE ships roles and workflows. It does not ship skill files or
-tool integrations: the tools you name in the form are written down as what your business
-already uses. The full text of every role is in
+standards it holds to. The full text of every role is in
 [`presets.ts`](src/lib/workforce/presets.ts).
+
+### Skills
+
+A skill is a short page on how to do one common task. A folder gets the skills its roles
+use, under `skills/`, and each of those roles is told to read them. You can also copy a
+single skill file and use it on its own.
+
+| Skill | What it gives you | Used by |
+| --- | --- | --- |
+| [Request intake](skills/request-intake/SKILL.md) | A rambling request becomes a short brief and the questions that block the work | Front Desk, Triage, Analyst |
+| [Email reply](skills/email-reply/SKILL.md) | A reply from known facts, with one next step, for a person to send | Front Desk, Responder |
+| [Meeting notes](skills/meeting-notes/SKILL.md) | Decisions and actions with their owners and dates, and what is still open | Account Lead, Coordinator, Ops Coordinator |
+| [Fact check](skills/fact-check/SKILL.md) | Each claim marked supported, unsupported or contradicted, without editing | Claim Checker, in every preset |
+| [Edit in your voice](skills/edit-in-your-voice/SKILL.md) | A tighter draft in the writer's voice, with the original kept | Writer, Briefing Writer, Knowledge Editor, Release Writer, Procedure Writer, Local Marketer |
+| [Research brief](skills/research-brief/SKILL.md) | Findings tied to sources, and what could not be verified | Sourcer, Synthesist |
+
+These are plain checklists. We have not measured how much they improve an assistant's
+work. MaxAIE ships no tool integrations: the tools you name in the form are written down
+as what your business already uses.
 
 <details>
 <summary>What each role does</summary>
@@ -190,10 +208,8 @@ Known limits:
 
 None of this is built. It is what we think is worth doing next, and you may see better.
 
-- **Skills beside the roles.** A role says who does the work. A short skill file for each
-  common task, such as a quote, a ticket reply or a status report, would say how.
-  [SkillWarden](https://github.com/MaxsysLab/skillwarden) can check a skill before it
-  is added.
+- **More skills.** A quote, a status report or a grant application has no skill file
+  yet.
 - **Tool connections.** The brief already records the tools a business uses. Nothing
   connects to them yet.
 - **More presets.** A nonprofit, a restaurant, a school office or a trades business has

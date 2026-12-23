@@ -36,6 +36,7 @@ The [developer guide](docs/DEVELOPERS.md) has the layout.
   details in `plan.ts`.
 - Model calls live in `src/lib/llm/`. The browser must never receive a key or choose
   the provider's address.
+- Skills live in `skills/<name>/SKILL.md`. After editing one, run `npm run skills`.
 - Words a business owner reads stay plain.
 
 ## Adding a preset
@@ -48,6 +49,17 @@ The [developer guide](docs/DEVELOPERS.md) has the layout.
 ```bash
 npm run cli -- generate --preset your-preset --name "Example Team" --mission "Do useful work with human review." --out ./example-team
 ```
+
+## Adding a skill
+
+1. Write `skills/<name>/SKILL.md`, with `name` and `description` at the top. Keep it
+   short, and say what the reader must not do.
+2. Run `npm run skills`.
+3. Name it in the `skills` list of each role that should read it, in `presets.ts`.
+4. Add its row to the README. `npm test` names anything missing.
+
+Every pull request scans the skills with
+[SkillWarden](https://github.com/MaxsysLab/skillwarden).
 
 ## Making a change
 

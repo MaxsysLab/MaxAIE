@@ -137,6 +137,34 @@ jobs:
           rm gitleaks.tar.gz
           "$RUNNER_TEMP/gitleaks/gitleaks" git --redact --no-banner .
 
+  # The skill files we ship are scanned with SkillWarden, installed from its pinned
+  # release with the checksum verified; its own dependencies come from PyPI. A finding
+  # at medium or above, or a scan that could not finish, fails the run.
+  skill-scan:
+    name: Skill scan (SkillWarden)
+    if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+    # SkillWarden 1.0.1 needs Python 3.12 or 3.13; this image carries 3.12.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: SkillWarden
+        env:
+          SKILLWARDEN_VERSION: 1.0.1
+          SKILLWARDEN_SHA256: a320d6e0cf76d6360abbe3985d22f00f9fe360e6d2fc53e8cf40a56159ee7683
+        run: |
+          wheel="skillwarden-${SKILLWARDEN_VERSION}-py3-none-any.whl"
+          curl -fsSL -o "$RUNNER_TEMP/$wheel" "https://github.com/MaxsysLab/skillwarden/releases/download/v${SKILLWARDEN_VERSION}/$wheel"
+          echo "${SKILLWARDEN_SHA256}  $RUNNER_TEMP/$wheel" | sha256sum -c -
+          python3 -m venv "$RUNNER_TEMP/skillwarden"
+          "$RUNNER_TEMP/skillwarden/bin/pip" install --quiet "$RUNNER_TEMP/$wheel"
+          for skill in skills/*/; do
+            "$RUNNER_TEMP/skillwarden/bin/skillwarden" scan "$skill" --no-llm --fail-on medium
+          done
+
   # Supply chain: every action is referenced by a full commit SHA, never a floating tag.
   pin-check:
     name: Actions are pinned
