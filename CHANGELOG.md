@@ -15,6 +15,9 @@ The first lab version, 0.1.0. No release has been tagged yet.
 - Optional drafting of the brief and of one task with a model you set up, and a
   worksheet when there is none.
 - The README names every role and workflow, and a test keeps it that way.
+- Six skill files: request intake, email reply, meeting notes, fact check, edit in your
+  voice and research brief. A folder gets the ones its roles use, and pull requests scan
+  them with SkillWarden.
 
 ### Fixed
 

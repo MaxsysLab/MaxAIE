@@ -52,6 +52,10 @@ private customer files in the folder.
 If you generate again, do not unzip the new download over your old folder: it would
 replace your notes. Unzip it somewhere else and copy across what you need.
 
+The `skills/` folder holds short pages on common tasks, such as a reply or meeting
+notes. The role pages tell the assistant when to read them. Generating again replaces
+them, so keep your own rules in `knowledge/business.md`.
+
 ## First week
 
 1. Read `AGENTS.md` and `BUSINESS.md`.

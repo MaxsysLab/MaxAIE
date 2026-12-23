@@ -1,3 +1,5 @@
+import type { SkillId } from "./skill-files";
+
 export type ModelTier = "lead" | "standard" | "fast";
 
 export type AgentDefinition = {
@@ -10,6 +12,8 @@ export type AgentDefinition = {
   deliverables: string[];
   standards: string[];
   interactsWith: string[];
+  /** Skill files this role reads, from skills/. */
+  skills?: SkillId[];
   subAgents?: AgentDefinition[];
 };
 

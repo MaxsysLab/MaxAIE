@@ -94,6 +94,7 @@ const qualityReviewer = agent({
     }),
     agent({
       id: "claim-checker",
+      skills: ["fact-check"],
       name: "Claim Checker",
       model: "standard",
       summary: "Verifies factual claims against provided sources.",
@@ -172,6 +173,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "analyst",
+        skills: ["request-intake"],
         name: "Analyst",
         model: "standard",
         summary: "Maps current work before anyone proposes a change.",
@@ -306,6 +308,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "writer",
+        skills: ["edit-in-your-voice"],
         name: "Writer",
         model: "standard",
         summary: "Turns findings into proposals, reports, and plain-language summaries.",
@@ -322,6 +325,7 @@ export const PRESETS: WorkforcePreset[] = [
       domainExpert,
       agent({
         id: "account-lead",
+        skills: ["meeting-notes"],
         name: "Account Lead",
         model: "standard",
         summary: "Tracks relationship health and drafts updates for human review.",
@@ -428,6 +432,7 @@ export const PRESETS: WorkforcePreset[] = [
       orchestrator,
       agent({
         id: "triage",
+        skills: ["request-intake"],
         name: "Triage",
         model: "fast",
         summary: "Classifies incoming tickets and sets urgency.",
@@ -442,6 +447,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "responder",
+        skills: ["email-reply"],
         name: "Responder",
         model: "standard",
         summary: "Drafts accurate replies from approved knowledge.",
@@ -471,6 +477,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "knowledge-editor",
+        skills: ["edit-in-your-voice"],
         name: "Knowledge Editor",
         model: "standard",
         summary: "Turns resolved tickets into reusable answers.",
@@ -593,6 +600,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "release-writer",
+        skills: ["edit-in-your-voice"],
         name: "Release Writer",
         model: "fast",
         summary: "Explains what changed for operators and users.",
@@ -662,6 +670,7 @@ export const PRESETS: WorkforcePreset[] = [
       orchestrator,
       agent({
         id: "procedure-writer",
+        skills: ["edit-in-your-voice"],
         name: "Procedure Writer",
         model: "standard",
         summary: "Turns tribal knowledge into checklists people can follow.",
@@ -704,6 +713,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "coordinator",
+        skills: ["meeting-notes"],
         name: "Coordinator",
         model: "standard",
         summary: "Drafts internal updates and follow-ups.",
@@ -784,6 +794,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "sourcer",
+        skills: ["research-brief"],
         name: "Sourcer",
         model: "standard",
         summary: "Collects sources and records what each one actually says.",
@@ -798,6 +809,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "synthesist",
+        skills: ["research-brief"],
         name: "Synthesist",
         model: "lead",
         summary: "Combines sources into findings and open questions.",
@@ -812,6 +824,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "writer",
+        skills: ["edit-in-your-voice"],
         name: "Briefing Writer",
         model: "standard",
         summary: "Turns findings into a briefing the audience can use.",
@@ -886,6 +899,7 @@ export const PRESETS: WorkforcePreset[] = [
       domainExpert,
       agent({
         id: "front-desk",
+        skills: ["request-intake", "email-reply"],
         name: "Front Desk",
         model: "standard",
         summary: "Drafts customer replies, appointment notes, and follow-ups.",
@@ -930,6 +944,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "ops-coordinator",
+        skills: ["meeting-notes"],
         name: "Ops Coordinator",
         model: "standard",
         summary: "Keeps the weekly checklist, supplier notes, and open jobs visible.",
@@ -952,6 +967,7 @@ export const PRESETS: WorkforcePreset[] = [
       }),
       agent({
         id: "local-marketer",
+        skills: ["edit-in-your-voice"],
         name: "Local Marketer",
         model: "standard",
         summary: "Drafts posts, offers, and review replies in the business's voice.",

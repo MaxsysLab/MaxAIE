@@ -9,8 +9,9 @@
     "build": "next build",
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
-    "test": "tsx --test src/lib/workforce/generate.test.ts src/lib/workforce/readme.test.ts src/lib/workforce/plan.test.ts src/lib/workforce/form.test.ts src/lib/workforce/form-state.test.ts src/lib/llm/work.test.ts src/lib/llm/client.test.ts src/lib/llm/config.test.ts src/lib/http/guard.test.ts",
+    "test": "tsx --test src/lib/workforce/generate.test.ts src/lib/workforce/readme.test.ts src/lib/workforce/skills.test.ts src/lib/workforce/plan.test.ts src/lib/workforce/form.test.ts src/lib/workforce/form-state.test.ts src/lib/llm/work.test.ts src/lib/llm/client.test.ts src/lib/llm/config.test.ts src/lib/http/guard.test.ts",
     "cli": "tsx src/cli.ts",
+    "skills": "node scripts/build-skills.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

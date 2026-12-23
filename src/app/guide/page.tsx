@@ -73,8 +73,10 @@ export default function GuidePage() {
         <p className="text-sm text-muted-foreground">
           Open the folder in an AI assistant that can read markdown files. Add
           real services, approved prices, hours, and rules to
-          knowledge/. Ask for one low-risk draft, save it under work/, and
-          check names, prices, dates, and promises against your own records.
+          knowledge/business.md. Ask for one low-risk draft, save it under
+          work/, and check names, prices, dates, and promises against your own
+          records. The role pages point to how-to pages in skills/, which
+          generating again replaces.
         </p>
       </section>
 
